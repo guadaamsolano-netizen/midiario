@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi diario</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Caveat&family=DM+Mono&family=Quicksand&family=Nunito&family=Patrick+Hand&family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--c:#5a3418;--n:#e8761e;--a:#ffc83d;--cr:#fff6e0;--b:#f4ddb4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--c);font:13px 'DM Mono',monospace;padding:12px}
+button,input,select{font:inherit;color:var(--c);border:1px solid var(--b);border-radius:99px;background:#fff;padding:6px 12px;cursor:pointer}
+.si{background:var(--a);border-color:var(--n)}
+.fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px 0}
+#lista{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
+.libro{text-align:center;width:130px}
+.tapa{width:130px;height:180px;border:0;border-radius:6px 18px 18px 6px;box-shadow:inset 10px 0 rgba(90,52,24,.18),0 6px 12px rgba(90,52,24,.15);background-size:cover;background-position:center;position:relative}
+.tapa::after{content:"♡";position:absolute;right:0;top:75px;background:var(--cr);border-radius:12px 0 0 12px;padding:5px 12px}
+#hoja{min-height:320px;border:1px solid var(--b);border-radius:18px;padding:20px 22px;line-height:28px;outline:none;overflow-wrap:break-word}
+#hoja:empty::before{content:"¿Qué tienes en mente?…";opacity:.45}
+#hoja img{max-width:100%;border-radius:12px}
+.rayas{background-image:repeating-linear-gradient(transparent 0 27px,var(--b) 27px 28px);background-attachment:local}
+.puntos{background-image:radial-gradient(var(--b) 1.5px,transparent 2px);background-size:22px 28px}
+dialog{margin:auto;border:2px solid var(--b);border-radius:20px;padding:18px;width:min(290px,94vw);color:var(--c)}
+dialog::backdrop{background:rgba(90,52,24,.25)}
+dialog label{display:block;margin:10px 0 4px}
+dialog input,dialog select{width:100%}
+[hidden]{display:none!important}
+body{background:#fffaf1;font:17px 'Gaegu',cursive;color:#6b432b;padding:0 14px 20px}
+header{margin:0 -14px 14px;text-align:center}
+.toldo{height:34px;background:repeating-linear-gradient(90deg,#d99a6c 0 30px,#fff0d9 30px 60px)}
+.ola{height:16px;background:radial-gradient(circle at 15px 0,#d99a6c 15px,transparent 16px) 0 0/60px 16px,radial-gradient(circle at 15px 0,#fff0d9 15px,transparent 16px) 30px 0/60px 16px}
+h1{font-size:30px;margin-top:4px}
+button,input,select{border:2px solid #edd3ae;background:#fffdf8;box-shadow:0 2px 0 #edd3ae}
+.si{background:#ffd98a;border-color:#c9824a;box-shadow:0 3px 0 #c9824a}
+.fila{margin:10px 0}
+#barra,#opciones{background:#fbead0;border-radius:20px;padding:10px;border:2px dashed #d9ad7c}
+.libro{background:#fbead0;border-radius:18px;padding:12px 10px;width:152px}
+.tapa{background-image:linear-gradient(90deg,#fff5 50%,transparent 50%),linear-gradient(#fff5 50%,transparent 50%);background-size:28px 28px}
+.tapa::after{content:"♡";color:#c9825f;background:#fffaf1}
+#papelito{position:relative;border:3px solid #e8c79b;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 #f3dfc0}
+#hoja{min-height:470px;border:0;border-radius:0;padding:32px 24px;line-height:32px}
+#hoja *{line-height:32px}
+.rayas{background-image:repeating-linear-gradient(transparent 0 31px,#e8cfae 31px 32px);background-origin:content-box;background-attachment:scroll}
+.puntos{background-image:radial-gradient(circle,#dcb98f 1.5px,transparent 2px);background-size:24px 32px;background-origin:content-box;background-attachment:scroll}
+.cuadros{background-image:linear-gradient(90deg,#f2d8b455 50%,transparent 50%),linear-gradient(#f2d8b455 50%,transparent 50%);background-size:64px 64px}
+.pegatina{position:absolute;touch-action:none;cursor:grab;user-select:none}
+.pegatina img{width:100%;display:block;pointer-events:none}
+.pegatina button{position:absolute;display:none;width:28px;height:28px;padding:0;touch-action:none}
+.pegatina.activa{outline:2px dashed #c9824a}.activa button{display:block}
+.quita{top:-12px;right:-12px}.talla{bottom:-12px;right:-12px;cursor:nwse-resize}
+dialog{background:#fffaf1;border:3px dashed #d9ad7c}
+button,input,select{border:1px solid #efdcc0;box-shadow:0 3px 10px #a9744a18}
+.si{background:#ffe3ab;border:0;box-shadow:0 4px 12px #c9824a40}
+#barra,#opciones,dialog{border:1px solid #f0dec2}
+#barra,#opciones{background:#fcf1df}
+#papelito{border:1px solid #f0dec2;box-shadow:0 10px 26px #a9744a1f}
+.libro{background:none}.tapa{box-shadow:inset 8px 0 #7a4a2a1a,0 10px 20px #a9744a30}
+.toldo{opacity:.55;height:18px}.ola{opacity:.55}
+#hoja h1,#hoja h2,#hoja h3{margin:0}#hoja h1{font-size:1.5em}#hoja h2{font-size:1.3em}#hoja h3{font-size:1.15em}
+.rayas{background-image:repeating-linear-gradient(transparent 0 31px,var(--l,#e8cfae) 31px 32px)}
+.puntos{background-image:radial-gradient(circle,var(--l,#dcb98f) 1.5px,transparent 2px)}
+.cuadros{background-image:repeating-linear-gradient(transparent 0 31px,var(--l,#e8cfae) 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,var(--l,#e8cfae) 31px 32px);background-size:auto;background-origin:content-box}
+#asunto{width:100%;border:0;border-bottom:1px solid #efdcc0;border-radius:0;box-shadow:none;padding:12px 24px;font-size:20px}
+.gira{bottom:-12px;left:-12px;cursor:grab}
+.oscura{background:#2f221c;color:#f6e6d0}.oscura #barra,.oscura #opciones{background:#46332a}
+.clara{background:transparent}
+.libro{position:relative}
+.libro .punt,.libro .equis{position:absolute;top:18px;width:32px;height:32px;padding:0;border-radius:50%;background:#fffdf8;font-size:18px;line-height:28px;z-index:2}
+.punt{right:19px}.equis{left:25px;color:#c06f62}
+button,select,.tapa,.libro{transition:transform .28s cubic-bezier(.3,1.5,.5,1),box-shadow .28s,background-color .28s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.92)}
+.libro:hover .tapa{transform:translateY(-6px) rotate(-1.5deg)}.libro .tapa:active{transform:scale(.96)}
+.libro,#editor,#inicio,#papelito{animation:entra .4s ease backwards}
+dialog[open]{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toldo,.ola,header{display:none}
+body{padding:22px 16px;font-family:'Quicksand',sans-serif;font-size:14px}
+#inicio,#editor{max-width:760px;margin:auto}
+button,select,input:not([type=file]):not(#asunto){height:36px;line-height:1;padding:0 14px;vertical-align:middle;box-shadow:none;border:1px solid #efe0cb}
+.si{box-shadow:0 4px 12px #c9824a26!important}
+#barra,#opciones{background:#fdf6ea;border:0;border-radius:18px;padding:10px;gap:6px}
+#barra button{min-width:36px;padding:0 11px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,150px);justify-content:center;gap:24px}
+.libro{width:150px;padding:0}.tapa{width:150px;height:205px;padding:0;background-image:none!important;display:block}
+.tapa.foto{background-image:var(--foto)!important;background-size:cover}
+.libro p{margin-top:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.libro .punt,.libro .equis{top:10px;width:30px;height:30px;padding:0;line-height:1;opacity:0;pointer-events:none;transition:opacity .25s}
+.libro .punt{right:10px}.libro .equis{left:14px}
+.libro.ver .punt,.libro.ver .equis,.libro:focus-within .punt,.libro:focus-within .equis{opacity:1;pointer-events:auto}
+@media(hover:hover){.libro:hover .punt,.libro:hover .equis{opacity:1;pointer-events:auto}}
+.libro:hover .tapa{transform:translateY(-4px)}
+#papelito{box-shadow:0 8px 24px #a9744a14}
+.punt:hover,.equis:hover{transform:none}
+#lista{display:flex;justify-content:center}#papelito{padding-top:16px;background:#fffdf7}#hoja{padding-top:0;padding-bottom:0}
+#barra #tinta{width:36px!important;height:36px!important;padding:0!important;border-radius:50%;overflow:hidden;border:2px solid #efe0cb!important;background:none}
+#tinta::-webkit-color-swatch-wrapper{padding:3px}#tinta::-webkit-color-swatch{border:0;border-radius:50%}#tinta::-moz-color-swatch{border:0;border-radius:50%}
+#zona{position:relative;text-align:center;margin:10px 0}
+#hoy{background:#fbead0;border:0;min-width:110px}
+#cal{position:absolute;top:44px;left:50%;margin-left:-135px;width:270px;z-index:5;background:#fffaf1;border:1px solid #efdcc0;border-radius:22px;padding:14px;box-shadow:0 12px 28px #a9744a2e;animation:pop .25s}
+#cal div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;align-items:center}
+#cal button{height:32px;padding:0;border:0;background:none;border-radius:50%}
+#cal button.fuera{opacity:.3}#cal button.es{background:#d99a6c;color:#fff}
+#cal .cab{display:flex;justify-content:space-between;margin-bottom:8px}#cal .cab button{width:32px}
+#entrar{position:fixed;inset:0;z-index:20;background:#fffaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+#entrar input{width:min(280px,100%)}#salir{display:block;margin:28px auto 0}
+</style></head><body>
+<header><div class="toldo"></div><div class="ola"></div></header>
+<section id="inicio"><div class="fila"><button class="si" id="nuevo">+ Nuevo diario</button><select id="filtro"></select><button id="cats">Categorías</button><select id="modo"><option value="">Fondo crema</option><option value="clara">Transparente</option><option value="oscura">Oscuro</option></select></div><div id="lista"></div></section>
+<section id="editor" hidden>
+ <div class="fila" id="barra">
+  <button id="casa" title="Inicio">⌂</button>
+  <button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button>
+  <button data-c="justifyLeft">Izq</button><button data-c="justifyCenter">Centro</button><button data-c="justifyRight">Der</button><button data-c="justifyFull">Just.</button>
+  <input type="color" id="tinta" value="#5a3418" title="Color de letra" style="width:44px;height:30px;padding:3px">
+  <button id="foto" class="si">+ Mi sticker o foto</button><input type="file" id="archivo" accept="image/*" multiple hidden>
+ </div>
+ <div class="fila" id="opciones">
+  <select id="estilo"><option value="div">Normal</option><option value="h1">H1</option><option value="h2">H2</option><option value="h3">H3</option></select><select id="fuente"><option value="'Quicksand',cursive">Quicksand</option><option value="'Nunito',cursive">Nunito</option><option value="'Patrick Hand',cursive">Patrick Hand</option><option value="'Dancing Script',cursive">Dancing Script</option><option value="'Gaegu',cursive">Galletita</option><option value="'DM Mono',monospace">Mono</option><option value="'Caveat',cursive">Manuscrita</option><option value="'Times New Roman',serif">Times</option></select>
+  <select id="tam"><option>10</option><option>12</option><option>14</option><option>16</option><option selected>18</option><option>20</option><option>24</option></select>
+  <select id="papel"><option value="">Liso</option><option value="rayas">Rayado</option><option value="puntos">Punteado</option><option value="cuadros">Mantel</option></select>
+  <select id="fondo"><option value="#fffdf7">Crema</option><option value="#fff3d6">Vainilla</option><option value="#ffe9da">Fresa latte</option><option value="#f4e3d0">Capuchino</option></select>
+  <select id="linea"><option value="#e8cfae">Línea caramelo</option><option value="#d9b08c">Canela</option><option value="#b98b6b">Cacao</option><option value="#f2b8a8">Fresa</option><option value="#f4d27a">Miel</option><option value="#c5d3ae">Matcha</option><option value="#d5d0ca">Gris</option></select><button id="asu">Asunto</button>
+ </div>
+ <div id="zona"><button id="hoy" aria-expanded="false"></button><input type="hidden" id="fecha"><div id="cal" hidden></div></div>
+ <div id="papelito"><input id="asunto" placeholder="Asunto" hidden><div id="hoja" contenteditable="true"></div><div id="capa"></div></div>
+ <div class="fila"><button id="ant">◀</button><span id="num"></span><button id="sig">▶</button></div>
+</section>
+<button id="salir">Cerrar sesión</button>
+<button id="todo" style="display:block;margin:12px auto;color:#b0574a">Borrar todo</button>
+<div id="entrar"><b>♡ Entra a tu diario</b><input id="correo" type="email" placeholder="Correo" autocomplete="username"><input id="clave" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="si" id="ok">Entrar</button><button id="olvide">Olvidé mi contraseña</button><small id="msj" role="status"></small></div>
+<p id="aviso" role="status" style="text-align:center;color:var(--n)"></p>
+<dialog id="d"></dialog>
+<script>window.enlace=location.hash;</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const $=id=>document.getElementById(id), K='midiario', d=$('d'), hoja=$('hoja');
+let libros=[], act=null, p=0, rango=null;
+const nube=window.supabase?.createClient('https://cabrgsbtfmfeeujryqeq.supabase.co','sb_publishable_3ATw85y6FG9Rzvv2ztocvw_KIJoE5_n');
+let uid=null,version=0,pendiente=false,enviando=false,reloj;
+const aviso=t=>$('aviso').textContent=t;
+const local=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(K+k+uid));v===null?localStorage.removeItem(K+k+uid):localStorage.setItem(K+k+uid,JSON.stringify(v))}catch(e){return null}};
+function guardar(){pendiente=true;local('p',{datos:{libros,cats},version});aviso('Guardando…');clearTimeout(reloj);reloj=setTimeout(subir,1200)}
+async function subir(){
+ if(!uid||!pendiente)return;
+ if(enviando){clearTimeout(reloj);reloj=setTimeout(subir,800);return}
+ enviando=true;pendiente=false;
+ const datos=JSON.parse(JSON.stringify({libros,cats}));
+ const r=version?await nube.from('diarios').update({datos,version:version+1}).eq('usuario',uid).eq('version',version).select('version')
+               :await nube.from('diarios').insert({datos,version:1}).select('version');
+ enviando=false;
+ if(r.error&&r.error.code!=='23505'){pendiente=true;aviso('Sin guardar en la nube. Reintentando…');reloj=setTimeout(subir,6000);return}
+ if(r.error||!r.data.length){local('respaldo',{libros,cats});local('p',null);aviso('Hubo cambios en otro dispositivo. Cargué esa versión y dejé una copia de la tuya en este.');return bajar(true)}
+ version=r.data[0].version;
+ if(pendiente){local('p',{datos:{libros,cats},version});return subir()}
+ local('p',null);aviso('Guardado ♡');
+}
+async function bajar(forzar){
+ const r=await nube.from('diarios').select('datos,version').maybeSingle();
+ if(r.error){$('msj').textContent=aviso('No pude cargar: '+r.error.message);return false}
+ const v=r.data?r.data.version:0, copia=local('p');
+ if(!forzar&&version&&v===version)return true;
+ let datos=r.data?.datos; version=v;
+ if(copia&&copia.version===v){datos=copia.datos;pendiente=true}else if(copia){local('respaldo',copia.datos);local('p',null);aviso('La nube tenía una versión más nueva. Dejé una copia de la otra en este dispositivo.')}
+ libros=datos?.libros||[];cats=datos?.cats||['Personal','Universidad','Recuerdos'];
+ if(d.open)d.close();act=null;$('editor').hidden=true;$('inicio').hidden=false;lista();
+ if(pendiente)subir();
+ return true;
+}
+const hoy=()=>new Date().toLocaleDateString('sv');
+const pagina=()=>({h:'',f:hoy()});
+function modal(html){d.innerHTML=html+'<div class="fila"><button data-x>Cerrar</button></div>';d.querySelector('[data-x]').onclick=()=>d.close();if(!d.open)d.showModal()}
+let cats=['Personal','Universidad','Recuerdos'],filtro='';
+try{document.body.className=localStorage.getItem(K+'m')||''}catch(e){}
+function opciones(sel,primero){sel.innerHTML='';sel.add(new Option(primero,''));cats.forEach((c,i)=>sel.add(new Option(c,String(i+1))))}
+function lista(){
+ $('lista').innerHTML='';
+ opciones($('filtro'),'Todos');$('filtro').value=filtro;
+ libros.filter(l=>!filtro||l.cat===filtro).forEach(l=>{
+  const e=document.createElement('div');e.className='libro';
+  e.innerHTML='<button class="tapa"></button><p></p><button class="punt" aria-label="Opciones">⋮</button><button class="equis" aria-label="Borrar">×</button>';
+  const [t,, m]=e.children;
+  t.style.backgroundColor=l.color; if(l.img){t.classList.add('foto');t.style.setProperty('--foto',`url(${l.img})`)}
+  e.children[1].textContent=l.titulo;
+  t.onclick=()=>{if(matchMedia('(hover:none)').matches&&!e.classList.contains('ver')){document.querySelectorAll('.ver').forEach(x=>x.classList.remove('ver'));e.classList.add('ver');return}pedirPin(l,()=>abrir(l))};
+  m.onclick=()=>pedirPin(l,()=>menu(l));
+  e.children[3].onclick=()=>pedirPin(l,()=>{modal('<p>¿Borrar este diario? No se puede deshacer.</p><div class="fila"><button class="si" id="bs">Sí, borrar</button></div>');$('bs').onclick=()=>{libros=libros.filter(x=>x!==l);guardar();d.close();lista()}});
+  $('lista').append(e);
+ });
+}
+function pedirPin(l,ok){
+ if(!l.pin)return ok();
+ modal('<label>PIN de 4 dígitos</label><input id="pv" type="password" inputmode="numeric" maxlength="4">');
+ $('pv').oninput=e=>{if(e.target.value===l.pin){d.close();ok()}};
+}
+function menu(l){
+ modal('<div class="fila"><button id="me">Editar diario</button><button id="mx">Exportar</button><button id="mp">PIN</button><button id="mb">Borrar</button></div>');
+ $('me').onclick=()=>editar(l);
+ $('mx').onclick=()=>{
+  const texto=l.titulo+'\n\n'+l.paginas.map(g=>{const x=document.createElement('div');x.innerHTML=g.h.replace(/<(br|\/div|\/p)>/g,'$&\n');return g.f+'\n'+(g.a?g.a+'\n':'')+x.textContent}).join('\n\n');
+  modal('<label>Copia tu texto</label><textarea id="tx" rows="10" style="width:100%"></textarea>');$('tx').value=texto;$('tx').select()};
+ $('mp').onclick=()=>{
+  modal('<label>Nuevo PIN (vacío lo quita)</label><input id="p1" type="password" inputmode="numeric" maxlength="4"><label>Repítelo</label><input id="p2" type="password" inputmode="numeric" maxlength="4"><div class="fila"><button class="si" id="pg">Guardar</button></div>');
+  $('pg').onclick=()=>{const v=$('p1').value;if(v===$('p2').value&&/^(\d{4})?$/.test(v)){l.pin=v;guardar();d.close()}else $('pg').textContent='Deben ser 4 números iguales'}};
+ $('mb').onclick=()=>{if($('mb').textContent==='Borrar')return $('mb').textContent='¿Seguro?';libros=libros.filter(x=>x!==l);guardar();d.close();lista()};
+}
+function chica(f,listo){
+ if(!f)return;const i=new Image();
+ i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);listo(c.toDataURL('image/webp',.8))};
+ i.src=URL.createObjectURL(f);
+}
+function editar(l){
+ modal('<label>Título</label><input id="et"><label>Color de portada</label><input type="color" id="ec"><label>Imagen de portada (opcional)</label><input type="file" id="ei" accept="image/*"><label>Categoría</label><select id="ek"></select><label>PIN de 4 números (vacío = sin PIN)</label><input id="ep" type="password" inputmode="numeric" maxlength="4"><div class="fila"><button id="eq">Quitar imagen</button><button class="si" id="eg">Guardar</button></div>');
+ let img=l.img;$('et').value=l.titulo;$('ec').value=l.color;$('ep').value=l.pin||'';opciones($('ek'),'Sin categoría');$('ek').value=l.cat||'';
+ $('ei').onchange=e=>chica(e.target.files[0],u=>img=u);
+ $('eq').onclick=()=>{img='';$('eq').textContent='Quitada'};
+ $('eg').onclick=()=>{const pin=$('ep').value;if(!/^(\d{4})?$/.test(pin)){$('eg').textContent='El PIN son 4 números';return}l.pin=pin;l.cat=$('ek').value;l.titulo=$('et').value||'Mi diario';l.color=$('ec').value;l.img=img;guardar();d.close();lista()};
+}
+function abrir(l){act=l;p=0;$('inicio').hidden=true;$('editor').hidden=false;ver()}
+function ver(){
+ const g=act.paginas[p];hoja.innerHTML=g.h;$('fecha').value=g.f;$('cal').hidden=true;rotulo();$('num').textContent=(p+1)+' DE '+act.paginas.length;rango=null;
+ for(const k of ['fuente','tam','papel','fondo','linea'])$(k).value=act[k]??$(k).value;
+ $('asunto').hidden=!act.asunto;$('asunto').value=g.a||'';estilo();pegatinas();hoja.animate?.([{opacity:0},{opacity:1}],350);
+}
+function estilo(){hoja.style.fontFamily=$('fuente').value;hoja.style.fontSize=$('tam').value+'px';hoja.style.backgroundColor=$('papelito').style.backgroundColor=$('fondo').value;hoja.className=$('papel').value;hoja.style.setProperty('--l',$('linea').value)}
+function cambio(){act.paginas[p].h=hoja.innerHTML;guardar()}
+for(const k of ['fuente','tam','papel','fondo','linea'])$(k).onchange=()=>{act[k]=$(k).value;estilo();guardar()};
+$('nuevo').onclick=()=>{const l={titulo:'Mi diario',color:'#d99a6c',img:'',pin:'',fuente:"'Gaegu',cursive",tam:'20',papel:'rayas',fondo:'#fffdf7',paginas:[pagina()]};libros.push(l);guardar();lista();editar(l)};
+hoja.oninput=cambio;
+hoja.onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))};
+document.onselectionchange=()=>{const s=getSelection();if(s.rangeCount&&hoja.contains(s.anchorNode))rango=s.getRangeAt(0).cloneRange()};
+function orden(c,v){hoja.focus();if(rango){const s=getSelection();s.removeAllRanges();s.addRange(rango)}document.execCommand(c,false,v);cambio()}
+$('barra').onmousedown=e=>{if(e.target.closest('button'))e.preventDefault()};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>orden(b.dataset.c));
+$('tinta').onchange=e=>orden('foreColor',e.target.value);
+$('foto').onclick=()=>$('archivo').click();
+$('archivo').onchange=e=>{const g=act.paginas[p];[...e.target.files].forEach((f,i)=>chica(f,u=>{(g.s||=[]).push({u,x:30+i*5,y:10+i*5,w:30});guardar();if(g===act.paginas[p])pegatinas()}));e.target.value=''};
+function pegatinas(){
+ const g=act.paginas[p],capa=$('capa');capa.innerHTML='';
+ (g.s||[]).forEach(o=>{
+  const e=document.createElement('div');e.className='pegatina';
+  e.innerHTML='<img alt="sticker"><button class="quita" aria-label="Quitar">×</button><button class="talla" aria-label="Cambiar tamaño">↘</button><button class="gira" aria-label="Girar">↻</button>';
+  e.firstChild.src=o.u;
+  const pon=()=>{const W=$('papelito').clientWidth;e.style.left=o.x+'%';e.style.top=o.y*W/100+'px';e.style.width=o.w+'%';e.style.transform=`rotate(${o.r||0}deg)`};
+  e.onpointerdown=ev=>{
+   ev.preventDefault();hoja.blur();suelta();e.classList.add('activa');
+   if(ev.target.className==='quita'){g.s.splice(g.s.indexOf(o),1);guardar();return pegatinas()}
+   const talla=ev.target.className==='talla',gira=ev.target.className==='gira',W=$('papelito').clientWidth,a={...o},x=ev.clientX,y=ev.clientY;
+   e.setPointerCapture(ev.pointerId);
+   e.onpointermove=m=>{const dx=(m.clientX-x)/W*100,dy=(m.clientY-y)/W*100;
+    if(gira)o.r=(a.r||0)+(m.clientX-x);else if(talla)o.w=Math.min(100,Math.max(8,a.w+dx));
+    else{o.x=Math.min(92,Math.max(-5,a.x+dx));o.y=Math.max(0,Math.min(a.y+dy,($('papelito').clientHeight-30)/W*100))}
+    pon()};
+   e.onpointerup=e.onpointercancel=()=>{e.onpointermove=null;guardar()};
+  };
+  capa.append(e);pon();
+ });
+}
+function suelta(){document.querySelectorAll('.activa').forEach(x=>x.classList.remove('activa'))}
+hoja.onpointerdown=suelta;
+addEventListener('resize',()=>{if(act&&!$('editor').hidden)pegatinas()});
+let mes;
+const fechaDe=t=>new Date((t||hoy())+'T12:00');
+function rotulo(){const f=$('fecha').value;$('hoy').textContent='♡ '+(!f||f===hoy()?'Hoy':fechaDe(f).toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'}))}
+function calendario(){
+ const c=$('cal'),y=mes.getFullYear(),m=mes.getMonth(),ini=new Date(y,m,1).getDay(),t=mes.toLocaleDateString('es',{month:'long'});
+ c.innerHTML=`<div class="cab"><button data-m="-1" aria-label="Mes anterior">‹</button><b>${t[0].toUpperCase()+t.slice(1)} ${y}</b><button data-m="1" aria-label="Mes siguiente">›</button></div><div>${['Do','Lu','Ma','Mi','Ju','Vi','Sá'].map(x=>'<small>'+x+'</small>').join('')}</div>`;
+ for(let i=0;i<42;i++){
+  const f=new Date(y,m,1-ini+i,12),v=f.toLocaleDateString('sv'),b=document.createElement('button');
+  b.textContent=f.getDate();b.className=(f.getMonth()!==m?'fuera ':'')+(v===$('fecha').value?'es':'');
+  b.onclick=()=>{$('fecha').value=act.paginas[p].f=v;guardar();c.hidden=true;rotulo()};
+  c.lastChild.append(b);
+ }
+ c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mes=new Date(y,m+Number(b.dataset.m),1);calendario()});
+}
+$('hoy').onclick=()=>{const c=$('cal');c.hidden=!c.hidden;$('hoy').setAttribute('aria-expanded',!c.hidden);if(!c.hidden){mes=fechaDe($('fecha').value);mes.setDate(1);calendario()}};
+$('casa').onclick=()=>{$('editor').hidden=true;$('inicio').hidden=false;lista()};
+$('ant').onclick=()=>{if(p){p--;ver()}};
+$('sig').onclick=()=>{if(p===act.paginas.length-1){act.paginas.push(pagina());guardar()}p++;ver()};
+$('estilo').onchange=e=>orden('formatBlock',e.target.value);
+$('asunto').oninput=e=>{act.paginas[p].a=e.target.value;guardar()};
+$('asu').onclick=()=>{act.asunto=!act.asunto;guardar();ver()};
+$('filtro').onchange=e=>{filtro=e.target.value;lista()};
+$('modo').value=document.body.className;
+$('modo').onchange=e=>{document.body.className=e.target.value;try{localStorage.setItem(K+'m',e.target.value)}catch(x){}};
+$('cats').onclick=()=>{modal('<label>Tus 3 categorías</label><input id="c0"><input id="c1"><input id="c2"><div class="fila"><button class="si" id="cg">Guardar</button></div>');
+ cats.forEach((c,i)=>$('c'+i).value=c);
+ $('cg').onclick=()=>{cats=cats.map((c,i)=>$('c'+i).value||c);guardar();d.close();lista()}};
+async function iniciar(sesion){
+ if(!sesion)return;uid=sesion.user.id;version=0;
+ if(await bajar(true))$('entrar').style.display='none';
+}
+$('ok').onclick=async()=>{
+ if(!nube)return $('msj').textContent='No cargó la conexión. Revisa tu internet y recarga.';
+ $('msj').textContent='Entrando…';
+ const r=await nube.auth.signInWithPassword({email:$('correo').value.trim(),password:$('clave').value});
+ if(r.error)return $('msj').textContent='No se pudo entrar: '+r.error.message;
+ $('clave').value='';$('msj').textContent='';iniciar(r.data.session);
+};
+$('clave').onkeydown=e=>{if(e.key==='Enter')$('ok').click()};
+$('salir').onclick=async()=>{await subir();if(pendiente||enviando)return aviso('Espera: aún hay cambios sin guardar.');await nube.auth.signOut();location.reload()};
+document.onvisibilitychange=()=>{if(!uid)return;if(document.hidden)subir();else if(!pendiente&&!enviando)bajar()};
+addEventListener('beforeunload',e=>{if(pendiente||enviando)e.preventDefault()});
+let recuperando=enlace.includes('type=recovery');
+function claveNueva(){
+ recuperando=true;$('entrar').style.display='flex';
+ $('entrar').innerHTML='<b>♡ Crea tu contraseña nueva</b><input id="n1" type="password" placeholder="Nueva (mínimo 8)" autocomplete="new-password"><input id="n2" type="password" placeholder="Repítela" autocomplete="new-password"><button class="si" id="ng">Guardar</button><small id="msj" role="status"></small>';
+ $('ng').onclick=async()=>{const v=$('n1').value;
+  if(v.length<8||v!==$('n2').value)return $('msj').textContent='Deben ser iguales y de 8 caracteres o más.';
+  const r=await nube.auth.updateUser({password:v});
+  if(r.error)return $('msj').textContent='No se pudo: '+r.error.message;
+  location.replace(location.pathname)};
+}
+$('olvide').onclick=async()=>{
+ const email=$('correo').value.trim();
+ if(!email)return $('msj').textContent='Escribe tu correo arriba y vuelve a tocar.';
+ const r=await nube.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ $('msj').textContent=r.error?'No se pudo enviar: '+r.error.message:'Te mandé un enlace. Revisa también el spam.';
+};
+$('todo').onclick=()=>{
+ modal('<p>Se borrarán todos tus diarios, en todos tus dispositivos. No se puede deshacer.</p><label>Escribe BORRAR</label><input id="bt"><div class="fila"><button id="bf">Borrar todo</button></div>');
+ $('bf').onclick=async()=>{if($('bt').value.trim().toUpperCase()!=='BORRAR')return;libros=[];local('respaldo',null);guardar();d.close();lista();await subir()};
+};
+nube?.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')claveNueva()});
+if(recuperando)claveNueva();
+else{if(enlace.includes('error'))$('msj').textContent='Ese enlace ya no sirve. Pide uno nuevo.';nube?.auth.getSession().then(r=>iniciar(r.data.session))}
+</script></body></html>
